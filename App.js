@@ -109,20 +109,17 @@ export default function App() {
           </View>
         )}
 
-        <view style={{ height: 20, color: '#005cd4' } } />
+        <view style={{ height: 20, color: '#005cd4' } }/>
         <Text style={styles.history}>Historial de respuestas: {correctCount}</Text>
         {game.history.map((item, index) => (
           <Text key={index} style={styles.history}>
-            {item.level}-{item.questionId}: {item.selectedOption} {item.correct ? 'Correcto' : 'Incorrecto'} (Puntos: {item.scoreAfter})
+            Nivel {item.level} - Pregunta: {item.questionId}{LEVELS[item.level - 1].questions.find(q => q.id === item.questionId)?.text} - Respuesta: {LEVELS[item.level - 1].questions.find(q => q.id === item.questionId)?.options[item.choice]} - {item.correct ? 'Correcta' : 'Incorrecta'} - Puntos después: {item.scoreAfter}
           </Text>
-        ))}
 
-    
-        
+          
+        ))}
       </ScrollView>
     </SafeAreaView>
-    
-// solo se deben de ver un unico historial de respuestas, no se debe de ver el historial de respuestas de la partida anterior.
   );
 }
 
